@@ -395,7 +395,7 @@ export default function InterviewSimulator({
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 inline-block mb-1">
-                    {evaluation.provider === "gemini-flash" ? "⚡ Gemini 1.5 Flash" : "🧠 Smart Local Evaluator"}
+                    {evaluation.provider === "gemini-flash" ? "⚡ Gemini 3.8 Flash" : "🧠 Smart Local Evaluator"}
                   </span>
                   {evaluation.rateLimitInfo && (
                     <div className="text-[10px] text-slate-500">

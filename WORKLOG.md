@@ -276,3 +276,9 @@ Bu dosya, 11Interviews projesinde gerçekleştirilen tüm mimari kararları, tek
 - **Çözüm**: Proje klasörle eşitlenen gruplara geçti (Xcode 16+ gerekir), `InterviewAppTests` hedefi eklendi, kullanılmayan kod silindi.
 - **Doğrulama**: Simülatörde Debug derlemesi ve 3/3 test, imzasız Release cihaz derlemesi geçti. Uygulama iPhone 18 Pro simülatöründe açıldı.
 - **Açık**: `AuthView` hiçbir ekrana bağlı değil. `signIn` sunucu hatasında veya yanlış şifrede de sahte oturum açıyor, `signUp` sunucuya hiç gitmiyor; ekran bağlanmadan önce düzeltilmeli.
+
+## 2026-12-25 - iOS puanı gerçek değerlendirme API'sine bağlandı
+- **Neden**: iOS puanı telefonda kelime eşleştirmesiyle hesaplanıyor ama "Gemini Engine" yazıyordu. API de listeden kalkmış `gemini-1.5-flash` modelini çağırıyor, Gemini'nin 0 puanını 75'e çeviriyordu.
+- **Çözüm**: `AnswerEvaluator` web'deki `/api/interview/evaluate` adresini çağırıyor; ulaşamazsa sonuç "Yerel tahmin" etiketiyle gösteriliyor. Model `gemini-3.8-flash` oldu, artık desteklenmeyen `temperature` kaldırıldı, puansız Gemini yanıtı kabul edilmiyor.
+- **Doğrulama**: iOS 5/5, web 16/16, Python testleri ve `next build` geçti. Simülatör yerel API'den puan aldı. Anahtar olmadığı için gerçek Gemini yanıtı denenmedi.
+- **Açık**: Web API hiçbir yerde yayında değil. Yayınlanınca https adresi `AppConfig.evaluationURL` Release değerine yazılmalı ve sunucuya `GEMINI_API_KEY` eklenmeli. Android hâlâ telefonda puanlıyor. iOS'ta süre sayacı işlemiyor.

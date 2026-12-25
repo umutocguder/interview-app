@@ -213,7 +213,7 @@ LÜTFEN SADECE VE SADECE GEÇERLİ BİR JSON YANITI DÖNDÜR, markdown blokları
 }
 `;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -221,7 +221,6 @@ LÜTFEN SADECE VE SADECE GEÇERLİ BİR JSON YANITI DÖNDÜR, markdown blokları
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
         responseMimeType: "application/json",
-        temperature: 0.2,
       },
     }),
   });
@@ -235,8 +234,10 @@ LÜTFEN SADECE VE SADECE GEÇERLİ BİR JSON YANITI DÖNDÜR, markdown blokları
   if (!text) return null;
 
   const parsed = JSON.parse(text);
+  const score = Number(parsed.score ?? NaN);
+  if (!Number.isFinite(score)) throw new Error("Gemini yanıtında geçerli puan yok");
   return {
-    score: Math.min(100, Math.max(0, Number(parsed.score) || 75)),
+    score: Math.min(100, Math.max(0, Math.round(score))),
     strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [isEn ? "Sound technical approach." : "Teknik yaklaşım anlaşılır."],
     improvements: Array.isArray(parsed.improvements) ? parsed.improvements : [isEn ? "Could provide more in-depth edge cases." : "Detaylar artırılabilir."],
     suggestedAnswer: parsed.suggestedAnswer || data.idealAnswer,

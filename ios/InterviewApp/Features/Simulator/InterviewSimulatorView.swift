@@ -12,10 +12,7 @@ public struct InterviewSimulatorView: View {
     @State private var userNotes = ""
     @State private var isEvaluating = false
     @State private var isSpeaking = false
-    @State private var evaluationScore: Int?
-    @State private var evaluationStrengths: [String] = []
-    @State private var evaluationImprovements: [String] = []
-    @State private var followUpQuestion: String?
+    @State private var evaluation: AnswerEvaluation?
     
     private let speechSynthesizer = AVSpeechSynthesizer()
     
@@ -103,28 +100,7 @@ public struct InterviewSimulatorView: View {
                     }
                     
                     // AI Evaluation Button or Results
-                    if evaluationScore == nil {
-                        Button {
-                            evaluateAnswer(content: content)
-                        } label: {
-                            HStack {
-                                if isEvaluating {
-                                    ProgressView().tint(.white)
-                                    Text(lm.evaluatingAI)
-                                } else {
-                                    Image(systemName: "sparkles")
-                                    Text(lm.evaluateWithAI)
-                                }
-                            }
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(userNotes.trimmingCharacters(in: .whitespaces).isEmpty ? Color.gray : Color.blue)
-                            .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                        .disabled(userNotes.trimmingCharacters(in: .whitespaces).isEmpty || isEvaluating)
-                    } else {
+                    if let evaluation {
                         // AI Evaluation Result Panel
                         VStack(alignment: .leading, spacing: 14) {
                             HStack {
@@ -136,13 +112,13 @@ public struct InterviewSimulatorView: View {
                                     Text(lm.scoreTitle)
                                         .font(.caption.bold())
                                         .foregroundStyle(.secondary)
-                                    Text("\(evaluationScore ?? 85) / 100")
+                                    Text("\(evaluation.score) / 100")
                                         .font(.title3.bold())
                                 }
                                 
                                 Spacer()
                                 
-                                Text("Gemini Engine")
+                                Text(lm.evaluationSource(isAI: evaluation.isAI))
                                     .font(.caption2.monospaced())
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 4)
@@ -158,7 +134,7 @@ public struct InterviewSimulatorView: View {
                                     .font(.caption.bold())
                                     .foregroundStyle(.green)
                                 
-                                ForEach(evaluationStrengths, id: \.self) { str in
+                                ForEach(evaluation.strengths, id: \.self) { str in
                                     Text("• \(str)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
@@ -171,7 +147,7 @@ public struct InterviewSimulatorView: View {
                                     .font(.caption.bold())
                                     .foregroundStyle(.orange)
                                 
-                                ForEach(evaluationImprovements, id: \.self) { imp in
+                                ForEach(evaluation.improvements, id: \.self) { imp in
                                     Text("• \(imp)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
@@ -179,20 +155,18 @@ public struct InterviewSimulatorView: View {
                             }
                             
                             // Follow-up question
-                            if let followUp = followUpQuestion {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Label(lm.followUpTitle, systemImage: "questionmark.circle.fill")
-                                        .font(.caption.bold())
-                                        .foregroundStyle(.purple)
-                                    Text("\"\(followUp)\"")
-                                        .font(.caption.italic())
-                                        .foregroundStyle(.primary)
-                                }
-                                .padding(10)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.purple.opacity(0.08))
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Label(lm.followUpTitle, systemImage: "questionmark.circle.fill")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.purple)
+                                Text("\"\(evaluation.followUpQuestion)\"")
+                                    .font(.caption.italic())
+                                    .foregroundStyle(.primary)
                             }
+                            .padding(10)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.purple.opacity(0.08))
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
                             
                             // Next question button
                             Button {
@@ -214,6 +188,27 @@ public struct InterviewSimulatorView: View {
                         .padding()
                         .background(Color(.secondarySystemBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 16))
+                    } else {
+                        Button {
+                            evaluateAnswer(content: content)
+                        } label: {
+                            HStack {
+                                if isEvaluating {
+                                    ProgressView().tint(.white)
+                                    Text(lm.evaluatingAI)
+                                } else {
+                                    Image(systemName: "sparkles")
+                                    Text(lm.evaluateWithAI)
+                                }
+                            }
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(isAnswerTooShort ? Color.gray : Color.blue)
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .disabled(isAnswerTooShort || isEvaluating)
                     }
                 }
                 .padding()
@@ -250,34 +245,17 @@ public struct InterviewSimulatorView: View {
         isSpeaking = false
     }
     
+    private var isAnswerTooShort: Bool {
+        userNotes.trimmingCharacters(in: .whitespacesAndNewlines).count < AnswerEvaluator.minimumAnswerLength
+    }
+    
     private func evaluateAnswer(content: LocalizedQuestionContent) {
         isEvaluating = true
         stopSpeech()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-            let answerLower = userNotes.lowercased()
-            let matched = content.keyPoints.filter { pt in
-                let words = pt.lowercased().split(separator: " ")
-                return words.contains { answerLower.contains($0) }
-            }
-            
-            let isEn = language == .en
-            let score = min(95, max(60, 50 + (matched.count * 12)))
-            self.evaluationScore = score
-            
-            self.evaluationStrengths = matched.isEmpty
-                ? [isEn ? "Addressed the core interview question calmly." : "Soruya sakin ve anlaşılır bir üslupla yaklaşıldı."]
-                : matched.map { isEn ? "Accurately touched upon '\($0)'." : "'\($0)' konusuna doğru temas edildi." }
-            
-            self.evaluationImprovements = [
-                isEn ? "Could illustrate performance trade-offs under heavy load." : "Yüksek yük altındaki performans ve bellek kısıtlarına daha çok değinilebilir."
-            ]
-            
-            self.followUpQuestion = isEn
-                ? "How would you write an automated unit test or profiling benchmark for this implementation?"
-                : "Bu implementasyon için Instruments veya XCTest ile nasıl bir performans testi yazarsınız?"
-            
-            self.isEvaluating = false
+        Task {
+            evaluation = await AnswerEvaluator.evaluate(content: content, answer: userNotes, language: language)
+            isEvaluating = false
         }
     }
     
@@ -287,10 +265,7 @@ public struct InterviewSimulatorView: View {
             currentQuestionIndex += 1
             userNotes = ""
             timeRemaining = 180
-            evaluationScore = nil
-            evaluationStrengths = []
-            evaluationImprovements = []
-            followUpQuestion = nil
+            evaluation = nil
         } else {
             dismiss()
         }

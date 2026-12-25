@@ -61,4 +61,51 @@ final class InterviewAppTests: XCTestCase {
             XCTAssertFalse(searchResults.isEmpty)
         }
     }
+    
+    private func evaluateWithStub(status: Int, body: String) async -> AnswerEvaluation {
+        StubProtocol.status = status
+        StubProtocol.body = Data(body.utf8)
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [StubProtocol.self]
+        return await AnswerEvaluator.evaluate(
+            content: QuestionRepository.shared.questions[0].tr,
+            answer: "property tracking",
+            language: .tr,
+            endpoint: URL(string: "https://example.test/evaluate"),
+            session: URLSession(configuration: config)
+        )
+    }
+    
+    func testEvaluationUsesServerScore() async {
+        let result = await evaluateWithStub(status: 200, body: """
+        {"score":37,"strengths":["a"],"improvements":["b"],"suggestedAnswer":"c","followUpQuestion":"d","provider":"gemini-flash","rateLimitInfo":{"remaining":2}}
+        """)
+        XCTAssertEqual(result.score, 37)
+        XCTAssertTrue(result.isAI)
+    }
+    
+    func testEvaluationFallbackIsNotLabelledAsAI() async {
+        let failed = await evaluateWithStub(status: 500, body: "{}")
+        XCTAssertFalse(failed.isAI)
+        let serverLocal = await evaluateWithStub(status: 200, body: """
+        {"score":45,"strengths":[],"improvements":[],"followUpQuestion":"d","provider":"smart-local-ai"}
+        """)
+        XCTAssertEqual(serverLocal.score, 45)
+        XCTAssertFalse(serverLocal.isAI)
+    }
+}
+
+private final class StubProtocol: URLProtocol {
+    nonisolated(unsafe) static var status = 200
+    nonisolated(unsafe) static var body = Data()
+    
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let response = HTTPURLResponse(url: request.url!, statusCode: Self.status, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Self.body)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
 }

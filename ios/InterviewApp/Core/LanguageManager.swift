@@ -108,7 +108,7 @@ public final class LanguageManager {
     }
     
     public var evaluatingAI: String {
-        currentLanguage == .en ? "Gemini AI is analyzing..." : "Gemini Analiz Ediyor..."
+        currentLanguage == .en ? "Evaluating..." : "Değerlendiriliyor..."
     }
     
     public var nextQuestion: String {
@@ -117,6 +117,11 @@ public final class LanguageManager {
     
     public var completeInterview: String {
         currentLanguage == .en ? "Complete Interview" : "Mülakatı Tamamla"
+    }
+    
+    public func evaluationSource(isAI: Bool) -> String {
+        if isAI { return "Gemini" }
+        return currentLanguage == .en ? "Local estimate" : "Yerel tahmin"
     }
     
     public var scoreTitle: String {
