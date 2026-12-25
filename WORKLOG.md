@@ -1,6 +1,6 @@
-# 11 Interview Proje Günlüğü (Worklog & AI Context Handoff)
+# 11Interviews Proje Günlüğü (Worklog & AI Context Handoff)
 
-Bu dosya, 11 Interview projesinde gerçekleştirilen tüm mimari kararları, teknik değişiklikleri ve sistem durumunu sonraki geliştiriciler veya yapay zeka modelleri için belgeler.
+Bu dosya, 11Interviews projesinde gerçekleştirilen tüm mimari kararları, teknik değişiklikleri ve sistem durumunu sonraki geliştiriciler veya yapay zeka modelleri için belgeler.
 
 ---
 
@@ -253,7 +253,7 @@ Bu dosya, 11 Interview projesinde gerçekleştirilen tüm mimari kararları, tek
 ---
 
 ## 2026-09-28 08:33 - Zorunlu Marka Kimliği ve Logo Standardı
-- **Görev ve Amaç**: Interview App simülatörüne özgün vektör logo (`assets/logo.svg`, `web/public/logo.svg`, `web/public/favicon.svg`) eklenmesi ve marka kimliği standardının sağlanması.
+- **Görev ve Amaç**: 11Interviews simülatörüne özgün vektör logo (`assets/logo.svg`, `web/public/logo.svg`, `web/public/favicon.svg`) eklenmesi ve marka kimliği standardının sağlanması.
 - **Doğrulama**: 11 adet test (Python ve TSX web testleri) çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: `assets/logo.svg`, `web/public/logo.svg`, `web/public/favicon.svg`, `WORKLOG.md`.
 
