@@ -14,7 +14,7 @@ final class InterviewAppTests: XCTestCase {
         XCTAssertEqual(lang, .en)
         
         let appName = await manager.appName
-        XCTAssertEqual(appName, "11 Interview")
+        XCTAssertEqual(appName, "11Interviews")
         
         let starredLabel = await manager.starredFilter
         XCTAssertEqual(starredLabel, "Starred")

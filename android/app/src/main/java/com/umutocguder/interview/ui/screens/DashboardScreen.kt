@@ -87,7 +87,7 @@ fun DashboardScreen() {
             TopAppBar(
                 title = {
                     Text(
-                        "11 Interview",
+                        "11Interviews",
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp
                     )

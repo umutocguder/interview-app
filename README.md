@@ -1,5 +1,5 @@
 <!-- Created by 11Hopem -->
-# 11Interview
+# 11Interviews
 
 Practice app for technical interviews: question bank (iOS, Android, frontend, backend, system design, algorithms), timed mock interviews and progress tracking across devices. Clients for iOS, Android and web share one Supabase backend.
 

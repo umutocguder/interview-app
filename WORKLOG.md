@@ -264,3 +264,9 @@ Bu dosya, 11 Interview projesinde gerçekleştirilen tüm mimari kararları, tek
 - **Görev ve Amaç**: Chrome sekmesinde özgün Interview Master logosunun görünmesi için `web/public/favicon.ico`, `web/public/og-image.png`, `web/public/robots.txt` ve `web/public/sitemap.xml` dosyaları oluşturuldu; `layout.tsx` içine metadata icons, Open Graph, Twitter ve Schema.org SoftwareApplication JSON-LD eklendi.
 - **Doğrulama**: 11 adet test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: `web/public/favicon.ico`, `web/public/og-image.png`, `web/public/robots.txt`, `web/public/sitemap.xml`, `web/src/app/layout.tsx`, `WORKLOG.md`.
+
+---
+
+## 2026-12-25 - Ürün adı 11Interviews oldu
+- **Görev ve Amaç**: 11Hopem SaaS ad kuralına (11 + İngilizce çoğul isim) uyum. Web, iOS, Android, README ve CI'da görünen "11 Interview" adı "11Interviews" yapıldı. Repo adı, paket kimlikleri ve logo değişmedi.
+- **Doğrulama**: Web testleri 14/14, Python testleri 3/3, `next build` geçti. iOS derlenmiyor (önceden var): `project.pbxproj` alt klasör yollarını bulamıyor, `SupabaseService.swift` `Question` modelinde olmayan `keyPoints` ve `idealAnswer` alanlarını kullanıyor. Android yerelde derlenemedi (Gradle yok).
