@@ -14,24 +14,6 @@ public struct AuthUser: Codable, Sendable {
     }
 }
 
-public struct AIEvaluation: Codable, Sendable {
-    public let score: Int
-    public let strengths: [String]
-    public let improvements: [String]
-    public let suggestedAnswer: String
-    public let followUpQuestion: String
-    public let provider: String
-    
-    public init(score: Int, strengths: [String], improvements: [String], suggestedAnswer: String, followUpQuestion: String, provider: String) {
-        self.score = score
-        self.strengths = strengths
-        self.improvements = improvements
-        self.suggestedAnswer = suggestedAnswer
-        self.followUpQuestion = followUpQuestion
-        self.provider = provider
-    }
-}
-
 public actor SupabaseService {
     public static let shared = SupabaseService()
     private let baseURL: URL
@@ -97,78 +79,5 @@ public actor SupabaseService {
     
     public func signOut() {
         self.currentUser = nil
-    }
-    
-    // MARK: - Gemini AI Evaluation
-    public func evaluateAnswer(question: Question, userAnswer: String) async throws -> AIEvaluation {
-        // Simülatör için yerel akıllı AI değerlendirme yanıtı üret
-        let pointsMatched = question.keyPoints.filter { userAnswer.localizedCaseInsensitiveContains($0) }
-        let pointsMissed = question.keyPoints.filter { !userAnswer.localizedCaseInsensitiveContains($0) }
-        
-        let lengthScore = min(35, userAnswer.split(separator: " ").count * 2)
-        let matchScore = question.keyPoints.isEmpty ? 40 : Int((Double(pointsMatched.count) / Double(question.keyPoints.count)) * 45.0)
-        let totalScore = min(98, max(45, 20 + lengthScore + matchScore))
-        
-        let strengths = pointsMatched.isEmpty ? 
-            ["Soruyu anlama ve temel prensipleri ifade etme başarılı.", "Teknik terminoloji yerinde kullanılmış."] :
-            pointsMatched.map { "\"\($0)\" konusuna net ve doğru şekilde değinildi." }
-            
-        let improvements = pointsMissed.isEmpty ?
-            ["Performans metrikleri ve bellek analiz araçlarıyla cevap pekiştirilebilir."] :
-            pointsMissed.map { "\"\($0)\" başlığına daha fazla vurgu yapılabilir." }
-            
-        let followUp = question.tags.contains("Swift") ?
-            "Bu yaklaşımda ARC ve retain cycle oluşmasını engellemek için Instruments'ın hangi aracını kullanırsınız?" :
-            "Dağıtık bir sistemde bu bileşenin ölçeklenebilirliğini nasıl optimize edersiniz?"
-            
-        return AIEvaluation(
-            score: totalScore,
-            strengths: strengths,
-            improvements: improvements,
-            suggestedAnswer: question.idealAnswer,
-            followUpQuestion: followUp,
-            provider: "smart-ai-evaluator"
-        )
-    }
-    
-    // MARK: - Data Methods
-    public func fetchCategories() async throws -> [Category] {
-        return [
-            Category(id: UUID(), name: "iOS & Swift", slug: "ios-swift", icon: "apple.logo", description: "SwiftUI, Concurrency ve iOS Mimarisi.", displayOrder: 1),
-            Category(id: UUID(), name: "Android & Kotlin", slug: "android-kotlin", icon: "bolt.fill", description: "Jetpack Compose ve Coroutines.", displayOrder: 2),
-            Category(id: UUID(), name: "Web & Frontend", slug: "web-frontend", icon: "globe", description: "Next.js 15, React 19 ve TypeScript.", displayOrder: 3),
-            Category(id: UUID(), name: "System Design", slug: "system-design", icon: "network", description: "Ölçeklenebilir sistem mimarisi.", displayOrder: 4)
-        ]
-    }
-    
-    public func fetchQuestions(for categoryId: UUID? = nil) async throws -> [Question] {
-        return [
-            Question(
-                id: UUID(),
-                categoryId: categoryId,
-                title: "SwiftUI Observation vs ObservableObject",
-                questionText: "iOS 17 ile gelen @Observable makrosu ile eski ObservableObject protokolü arasındaki temel farklar ve performans avantajları nelerdir?",
-                idealAnswer: "@Observable makrosu property-level tracking yaparak yalnızca View body içinde okunan alanlar değiştiğinde View'ı yeniden çizer.",
-                hints: ["Property-level tracking mantığı", "Combine bağımlılığı kalktı"],
-                keyPoints: ["Gereksiz render önleme", "Daha temiz sözdizimi", "Performans artışı"],
-                difficulty: .mid,
-                qType: .technical,
-                tags: ["Swift", "SwiftUI", "iOS 17"],
-                isBookmarked: false
-            ),
-            Question(
-                id: UUID(),
-                categoryId: categoryId,
-                title: "Swift Concurrency: Actor ve Thread Safety",
-                questionText: "Swift Concurrency içindeki Actor tipi ne işe yarar? Class ile farkı nedir ve data race durumlarını nasıl engeller?",
-                idealAnswer: "Actor referans tiplidir ancak mutable state'e erişimi sıralı (serialize) hale getirerek derleme zamanında data race oluşmasını engeller.",
-                hints: ["Data isolation prensibi", "async/await zorunluluğu"],
-                keyPoints: ["Derleme zamanı güvenlik", "Kritik durum senkronizasyonu"],
-                difficulty: .senior,
-                qType: .technical,
-                tags: ["Swift", "Actors", "Concurrency"],
-                isBookmarked: true
-            )
-        ]
     }
 }

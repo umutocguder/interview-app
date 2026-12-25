@@ -270,3 +270,9 @@ Bu dosya, 11Interviews projesinde gerçekleştirilen tüm mimari kararları, tek
 ## 2026-12-25 - Ürün adı 11Interviews oldu
 - **Görev ve Amaç**: 11Hopem SaaS ad kuralına (11 + İngilizce çoğul isim) uyum. Web, iOS, Android, README ve CI'da görünen "11 Interview" adı "11Interviews" yapıldı. Repo adı, paket kimlikleri ve logo değişmedi.
 - **Doğrulama**: Web testleri 14/14, Python testleri 3/3, `next build` geçti. iOS derlenmiyor (önceden var): `project.pbxproj` alt klasör yollarını bulamıyor, `SupabaseService.swift` `Question` modelinde olmayan `keyPoints` ve `idealAnswer` alanlarını kullanıyor. Android yerelde derlenemedi (Gradle yok).
+
+## 2026-12-25 - iOS derlemesi düzeldi
+- **Neden**: `project.pbxproj` dosyaların alt klasörlere taşınmasından sonra güncellenmemişti; üç dosya, `SDKROOT` ve test hedefi eksikti. `SupabaseService` içindeki `evaluateAnswer`, `fetchCategories`, `fetchQuestions` eski tek dilli modeli kullanıyordu ve hiçbir yerden çağrılmıyordu.
+- **Çözüm**: Proje klasörle eşitlenen gruplara geçti (Xcode 16+ gerekir), `InterviewAppTests` hedefi eklendi, kullanılmayan kod silindi.
+- **Doğrulama**: Simülatörde Debug derlemesi ve 3/3 test, imzasız Release cihaz derlemesi geçti. Uygulama iPhone 18 Pro simülatöründe açıldı.
+- **Açık**: `AuthView` hiçbir ekrana bağlı değil. `signIn` sunucu hatasında veya yanlış şifrede de sahte oturum açıyor, `signUp` sunucuya hiç gitmiyor; ekran bağlanmadan önce düzeltilmeli.

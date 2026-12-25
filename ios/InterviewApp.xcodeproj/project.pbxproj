@@ -3,36 +3,47 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		A1000001 /* InterviewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001 /* InterviewApp.swift */; };
-		A1000002 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002 /* AppConfig.swift */; };
-		A1000003 /* SupabaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000003 /* SupabaseService.swift */; };
-		A1000004 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000004 /* Category.swift */; };
-		A1000005 /* Question.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000005 /* Question.swift */; };
-		A1000006 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000006 /* DashboardView.swift */; };
-		A1000007 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000007 /* DashboardViewModel.swift */; };
-		A1000008 /* QuestionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000008 /* QuestionDetailView.swift */; };
-		A1000009 /* InterviewSimulatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000009 /* InterviewSimulatorView.swift */; };
-/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		H0000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = P0000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E0000001;
+			remoteInfo = InterviewApp;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		B0000001 /* InterviewApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InterviewApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B1000001 /* InterviewApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewApp.swift; sourceTree = "<group>"; };
-		B1000002 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
-		B1000003 /* SupabaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseService.swift; sourceTree = "<group>"; };
-		B1000004 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
-		B1000005 /* Question.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question.swift; sourceTree = "<group>"; };
-		B1000006 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
-		B1000007 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
-		B1000008 /* QuestionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionDetailView.swift; sourceTree = "<group>"; };
-		B1000009 /* InterviewSimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewSimulatorView.swift; sourceTree = "<group>"; };
+		B0000002 /* InterviewAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InterviewAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D1000001 /* InterviewApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = InterviewApp;
+			sourceTree = "<group>";
+		};
+		D1000002 /* InterviewAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = InterviewAppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		C0000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +57,7 @@
 			isa = PBXGroup;
 			children = (
 				D1000001 /* InterviewApp */,
+				D1000002 /* InterviewAppTests */,
 				D0000002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,24 +66,9 @@
 			isa = PBXGroup;
 			children = (
 				B0000001 /* InterviewApp.app */,
+				B0000002 /* InterviewAppTests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		D1000001 /* InterviewApp */ = {
-			isa = PBXGroup;
-			children = (
-				B1000001 /* InterviewApp.swift */,
-				B1000002 /* AppConfig.swift */,
-				B1000003 /* SupabaseService.swift */,
-				B1000004 /* Category.swift */,
-				B1000005 /* Question.swift */,
-				B1000006 /* DashboardView.swift */,
-				B1000007 /* DashboardViewModel.swift */,
-				B1000008 /* QuestionDetailView.swift */,
-				B1000009 /* InterviewSimulatorView.swift */,
-			);
-			path = InterviewApp;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -83,15 +80,39 @@
 			buildPhases = (
 				C1000001 /* Sources */,
 				C0000001 /* Frameworks */,
+				C2000001 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				D1000001 /* InterviewApp */,
+			);
 			name = InterviewApp;
 			productName = InterviewApp;
 			productReference = B0000001 /* InterviewApp.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E0000002 /* InterviewAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0000002 /* Build configuration list for PBXNativeTarget "InterviewAppTests" */;
+			buildPhases = (
+				C1000002 /* Sources */,
+				C0000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				H1000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D1000002 /* InterviewAppTests */,
+			);
+			name = InterviewAppTests;
+			productName = InterviewAppTests;
+			productReference = B0000002 /* InterviewAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -105,10 +126,14 @@
 					E0000001 = {
 						CreatedOnToolsVersion = 15.0;
 					};
+					E0000002 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E0000001;
+					};
 				};
 			};
 			buildConfigurationList = F1000001 /* Build configuration list for PBXProject "InterviewApp" */;
-			compatibilityVersion = "Xcode 14.0";
+			preferredProjectObjectVersion = 77;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -121,6 +146,7 @@
 			projectRoot = "";
 			targets = (
 				E0000001 /* InterviewApp */,
+				E0000002 /* InterviewAppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -130,19 +156,35 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1000001 /* InterviewApp.swift in Sources */,
-				A1000002 /* AppConfig.swift in Sources */,
-				A1000003 /* SupabaseService.swift in Sources */,
-				A1000004 /* Category.swift in Sources */,
-				A1000005 /* Question.swift in Sources */,
-				A1000006 /* DashboardView.swift in Sources */,
-				A1000007 /* DashboardViewModel.swift in Sources */,
-				A1000008 /* QuestionDetailView.swift in Sources */,
-				A1000009 /* InterviewSimulatorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C2000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		H1000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E0000001 /* InterviewApp */;
+			targetProxy = H0000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		G0000001 /* Debug */ = {
@@ -188,12 +230,47 @@
 		G1000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
 		};
 		G1000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		G2000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.umutocguder.interviewapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewApp.app/InterviewApp";
+			};
+			name = Debug;
+		};
+		G2000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.umutocguder.interviewapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewApp.app/InterviewApp";
 			};
 			name = Release;
 		};
@@ -214,6 +291,15 @@
 			buildConfigurations = (
 				G1000001 /* Debug */,
 				G1000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0000002 /* Build configuration list for PBXNativeTarget "InterviewAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G2000001 /* Debug */,
+				G2000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
